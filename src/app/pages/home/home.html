@@ -16,9 +16,15 @@
 
   </div>
 
+  <div class="filter-buttons">
+    <button (click)="filter = 'all'">All</button>
+    <button (click)="filter = 'active'"> Active</button>
+    <button (click)="filter = 'completed'">Completed</button>
+  </div>
+
   <div class="task-list">
 
-    @for (task of tasks; track $index) {
+    @for (task of filteredTasks; track $index) {
 
       <div class="task">
 

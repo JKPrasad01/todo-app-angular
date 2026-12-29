@@ -18,6 +18,8 @@ export class Home {
 
   taskInput: string = '';
 
+  filter: string ="all";
+
   tasks: Task[] = [];
 
   addTask(){
@@ -43,5 +45,19 @@ export class Home {
   toggleTask(index:number){
 
     this.tasks[index].completed = !this.tasks[index].completed;
+  }
+
+  get filteredTasks(): Task[]{
+
+    if(this.filter==='active'){
+      return this.tasks.filter(task=> !task.completed);
+    }
+
+    if(this.filter === 'completed'){
+      return this.tasks.filter(task=> task.completed);
+    }
+
+    return this.tasks;
+    
   }
 }
