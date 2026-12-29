@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+
+interface Task{
+  title:string;
+  completed:boolean;
+}
+
 @Component({
   selector: 'app-home',
   imports: [FormsModule],
@@ -9,19 +15,33 @@ import { FormsModule } from '@angular/forms';
 })
 export class Home {
 
+
   taskInput: string = '';
 
-  tasks: string[] = [];
+  tasks: Task[] = [];
 
   addTask(){
 
     if(this.taskInput.trim()===''){
       return;
     }
-    this.tasks.push(this.taskInput.trim());
+    
+    const newTask:Task = {
+      title:this.taskInput.trim(),
+      completed:false
+    };
+
+    this.tasks.push(newTask);
+
+    this.taskInput= '';
   }
 
   deleteTask(index:number){
     this.tasks.splice(index,1);
+  }
+
+  toggleTask(index:number){
+
+    this.tasks[index].completed = !this.tasks[index].completed;
   }
 }
