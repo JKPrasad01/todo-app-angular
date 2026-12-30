@@ -43,11 +43,11 @@
 
   <div class="task-list">
 
-    @for (task of filteredTasks; track $index) {
+    @for (task of filteredTasks; track task.id) {
 
       <div class="task">
 
-        @if (editingIndex === $index) {
+        @if (editingTaskId === task.id) {
 
           <input
           type="text"
@@ -63,21 +63,19 @@
           <input 
         type="checkbox"
         [checked]="task.completed"
-        (change)="toggleTask($index)"
+        (change)="toggleTask(task.id)"
         />
 
         <span [class.completed]="task.completed">{{ task.title }}</span>
 
-        <button (click)="startEdit($index)">Edit</button>
+        <button (click)="startEdit(task)">Edit</button>
         <button
           class="delete-btn"
-          (click)="deleteTask($index)">
+          (click)="deleteTask(task.id)">
           Delete
         </button>
 
         }
-
-        
 
       </div>
 

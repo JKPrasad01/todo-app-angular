@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 
 
 interface Task{
+  id:number;
   title:string;
   completed:boolean;
 }
@@ -15,13 +16,15 @@ interface Task{
 })
 export class Home {
 
+  nextTaskId: number = 1;
+
   taskInput: string = '';
 
   filter: string ="all";
 
   tasks: Task[] = [];
 
-  editingIndex: number | null = null;
+  editingTaskId: number | null = null;
 
   editingTaskInput: string = '';
 
@@ -32,6 +35,7 @@ export class Home {
     }
     
     const newTask:Task = {
+      id:this.nextTaskId++,
       title:this.taskInput.trim(),
       completed:false
     };
@@ -41,13 +45,17 @@ export class Home {
     this.taskInput= '';
   }
 
-  deleteTask(index:number){
-    this.tasks.splice(index,1);
+  deleteTask(taskId:number){
+    this.tasks = this.tasks.filter(task=>taskId !== task.id);
   }
 
-  toggleTask(index:number){
+  toggleTask(taskId:number){
 
-    this.tasks[index].completed = !this.tasks[index].completed;
+    const task = this.tasks.find(task => task.id === taskId);
+
+    if(task){
+      task.completed = !task.completed;
+    }
   }
 
   get filteredTasks(): Task[]{
@@ -76,27 +84,28 @@ export class Home {
     return this.tasks.filter(task=> !task.completed).length;
   }
 
-  startEdit(index:number){
-    this.editingIndex = index;
-    this.editingTaskInput = this.tasks[index].title;
+  startEdit(task:Task){
+
+    this.editingTaskId = task.id;
+    this.editingTaskInput = task.title;
   }
 
   updateTask(){
-    if(this.editingTaskInput.trim()===''){
+    if(this.editingTaskInput.trim()==='' || this.editingTaskId === null){
       return;
     }
 
-    if(this.editingIndex !== null){
-
-      this.tasks[this.editingIndex].title= this.editingTaskInput.trim();
-
-      this.editingIndex = null;
-      this.editingTaskInput ='';
+    const task = this.tasks.find(task=>task.id === this.editingTaskId);
+    
+    if(task){
+      task.title = this.editingTaskInput.trim();
     }
+
+    this.cancelEdit();
   }
 
   cancelEdit(){
-    this.editingIndex=null;
+    this.editingTaskId=null;
     this.editingTaskInput='';
   }
 
