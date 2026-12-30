@@ -1,12 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
-
-interface Task{
-  id:number;
-  title:string;
-  completed:boolean;
-}
+import { TaskService, Task } from '../../services/task';
 
 @Component({
   selector: 'app-home',
@@ -14,66 +9,34 @@ interface Task{
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home implements OnInit{
+export class Home {
+
+  constructor(private taskService: TaskService) {}
 
   searchText: string = '';
-
-  nextTaskId: number = 1;
-
   taskInput: string = '';
-
-  filter: string ="all";
-
-  tasks: Task[] = [];
+  filter: string = 'all';
 
   editingTaskId: number | null = null;
+  editTaskInput: string = '';
 
-  editingTaskInput: string = '';
-
-  addTask(){
-
-    if(this.taskInput.trim()===''){
-      return;
-    }
-    
-    const newTask:Task = {
-      id:this.nextTaskId++,
-      title:this.taskInput.trim(),
-      completed:false
-    };
-
-    this.tasks.push(newTask);
-
-    this.taskInput= '';
-    this.saveTasks();
+  // Get all tasks from TaskService
+  get tasks(): Task[] {
+    return this.taskService.getTasks();
   }
 
-  deleteTask(taskId:number){
-    this.tasks = this.tasks.filter(task=>taskId !== task.id);
-  }
-
-  toggleTask(taskId:number){
-
-    const task = this.tasks.find(task => task.id === taskId);
-
-    if(task){
-      task.completed = !task.completed;
-    }
-  }
-
-  get filteredTasks(): Task[]{
-
+  // Filter tasks by status and search text
+  get filteredTasks(): Task[] {
     let result = this.tasks;
 
-    if(this.filter==='active'){
-      result = this.tasks.filter(task=> !task.completed);
-    }
-    else if(this.filter === 'completed'){
-      result = this.tasks.filter(task=> task.completed);
+    if (this.filter === 'active') {
+      result = result.filter(task => !task.completed);
+    } else if (this.filter === 'completed') {
+      result = result.filter(task => task.completed);
     }
 
-    if(this.searchText.trim() !==''){
-      result = result.filter(task => 
+    if (this.searchText.trim() !== '') {
+      result = result.filter(task =>
         task.title.toLowerCase().includes(
           this.searchText.trim().toLowerCase()
         )
@@ -81,59 +44,63 @@ export class Home implements OnInit{
     }
 
     return result;
-    
   }
 
-  get totalTasks(): number{
+  // Task statistics
+  get totalTasks(): number {
     return this.tasks.length;
   }
 
-  get completedTasks(): number{
-    return this.tasks.filter(task=>task.completed).length;
+  get completedTasks(): number {
+    return this.tasks.filter(task => task.completed).length;
   }
 
-  get pendingTasks(): number{
-    return this.tasks.filter(task=> !task.completed).length;
+  get pendingTasks(): number {
+    return this.tasks.filter(task => !task.completed).length;
   }
 
-  startEdit(task:Task){
+  // Add task
+  addTask(): void {
+    this.taskService.addTask(this.taskInput);
+    this.taskInput = '';
+  }
 
+  // Start editing
+  startEdit(task: Task): void {
     this.editingTaskId = task.id;
-    this.editingTaskInput = task.title;
+    this.editTaskInput = task.title;
   }
 
-  updateTask(){
-    if(this.editingTaskInput.trim()==='' || this.editingTaskId === null){
-      return;
-    }
+  // Cancel editing
+  cancelEdit(): void {
+    this.editingTaskId = null;
+    this.editTaskInput = '';
+  }
 
-    const task = this.tasks.find(task=>task.id === this.editingTaskId);
-    
-    if(task){
-      task.title = this.editingTaskInput.trim();
-    }
+  // Update task
+  updateTask(): void {
+    if (this.editingTaskId === null) return;
+
+    this.taskService.updateTask(
+      this.editingTaskId,
+      this.editTaskInput
+    );
 
     this.cancelEdit();
   }
 
-  cancelEdit(){
-    this.editingTaskId=null;
-    this.editingTaskInput='';
-  }
-  clearCompletedTasks(){
-    this.tasks = this.tasks.filter(task => !task.completed);
+  // Delete task
+  deleteTask(taskId: number): void {
+    this.taskService.deleteTask(taskId);
   }
 
-  saveTasks(){
-    localStorage.setItem("tasks",JSON.stringify(this.tasks));
+  // Mark task as completed or pending
+  toggleTask(taskId: number): void {
+    this.taskService.toggleTask(taskId);
   }
 
-  ngOnInit(): void {
-    const savedTasks = localStorage.getItem('tasks');
-
-    if(savedTasks){
-      this.tasks = JSON.parse(savedTasks);
-    }
+  // Remove all completed tasks
+  clearCompletedTasks(): void {
+    this.taskService.clearCompletedTasks();
   }
-
 }
