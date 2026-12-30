@@ -15,12 +15,15 @@ interface Task{
 })
 export class Home {
 
-
   taskInput: string = '';
 
   filter: string ="all";
 
   tasks: Task[] = [];
+
+  editingIndex: number | null = null;
+
+  editingTaskInput: string = '';
 
   addTask(){
 
@@ -72,5 +75,29 @@ export class Home {
   get pendingTasks(): number{
     return this.tasks.filter(task=> !task.completed).length;
   }
-  
+
+  startEdit(index:number){
+    this.editingIndex = index;
+    this.editingTaskInput = this.tasks[index].title;
+  }
+
+  updateTask(){
+    if(this.editingTaskInput.trim()===''){
+      return;
+    }
+
+    if(this.editingIndex !== null){
+
+      this.tasks[this.editingIndex].title= this.editingTaskInput.trim();
+
+      this.editingIndex = null;
+      this.editingTaskInput ='';
+    }
+  }
+
+  cancelEdit(){
+    this.editingIndex=null;
+    this.editingTaskInput='';
+  }
+
 }
