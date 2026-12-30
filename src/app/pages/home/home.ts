@@ -16,6 +16,8 @@ interface Task{
 })
 export class Home {
 
+  searchText: string = '';
+
   nextTaskId: number = 1;
 
   taskInput: string = '';
@@ -60,15 +62,24 @@ export class Home {
 
   get filteredTasks(): Task[]{
 
+    let result = this.tasks;
+
     if(this.filter==='active'){
-      return this.tasks.filter(task=> !task.completed);
+      result = this.tasks.filter(task=> !task.completed);
+    }
+    else if(this.filter === 'completed'){
+      result = this.tasks.filter(task=> task.completed);
     }
 
-    if(this.filter === 'completed'){
-      return this.tasks.filter(task=> task.completed);
+    if(this.searchText.trim() !==''){
+      result = result.filter(task => 
+        task.title.toLowerCase().includes(
+          this.searchText.trim().toLowerCase()
+        )
+      );
     }
 
-    return this.tasks;
+    return result;
     
   }
 
