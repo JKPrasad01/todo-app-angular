@@ -84,6 +84,10 @@
 
         <span [class.completed]="task.completed">{{ task.title }}</span>
 
+        <button (click)="viewTask(task.id)">
+  View Details
+</button>
+
         <button (click)="startEdit(task)">Edit</button>
         <button
           class="delete-btn"

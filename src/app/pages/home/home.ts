@@ -2,6 +2,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TaskService, Task } from '../../services/task';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -11,7 +12,10 @@ import { TaskService, Task } from '../../services/task';
 })
 export class Home {
 
-  constructor(private taskService: TaskService) {}
+  constructor(
+    private taskService: TaskService,
+    private router:Router
+  ) {}
 
   searchText: string = '';
   taskInput: string = '';
@@ -102,5 +106,9 @@ export class Home {
   // Remove all completed tasks
   clearCompletedTasks(): void {
     this.taskService.clearCompletedTasks();
+  }
+
+  viewTask(taskId: number):void{
+    this.router.navigate(['/tasks',taskId]);
   }
 }
