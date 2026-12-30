@@ -119,5 +119,8 @@ export class Home {
     this.editingTaskId=null;
     this.editingTaskInput='';
   }
+  clearCompletedTasks(){
+    this.tasks = this.tasks.filter(task => !task.completed);
+  }
 
 }

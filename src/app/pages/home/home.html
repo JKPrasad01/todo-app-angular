@@ -29,6 +29,14 @@
 
   </div>
 
+  <button 
+    class="clear-btn"
+    (click)="clearCompletedTasks()"
+    [disabled]="completedTasks === 0"
+  >
+    Clear Completed Tasks
+  </button>
+
   <div class="task-input">
 
     <input

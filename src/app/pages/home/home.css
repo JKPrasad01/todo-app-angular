@@ -108,3 +108,18 @@ button {
   font-size: 15px;
   box-sizing: border-box;
 }
+
+.clear-btn {
+  padding: 10px 16px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.clear-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
