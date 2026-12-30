@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 
@@ -14,7 +14,7 @@ interface Task{
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {
+export class Home implements OnInit{
 
   searchText: string = '';
 
@@ -45,6 +45,7 @@ export class Home {
     this.tasks.push(newTask);
 
     this.taskInput= '';
+    this.saveTasks();
   }
 
   deleteTask(taskId:number){
@@ -121,6 +122,18 @@ export class Home {
   }
   clearCompletedTasks(){
     this.tasks = this.tasks.filter(task => !task.completed);
+  }
+
+  saveTasks(){
+    localStorage.setItem("tasks",JSON.stringify(this.tasks));
+  }
+
+  ngOnInit(): void {
+    const savedTasks = localStorage.getItem('tasks');
+
+    if(savedTasks){
+      this.tasks = JSON.parse(savedTasks);
+    }
   }
 
 }
