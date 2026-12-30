@@ -70,3 +70,28 @@ button {
 .filter-buttons button:hover {
   background-color: #334155;
 }
+
+.statistics {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+}
+
+.stat-card h3 {
+  font-size: 14px;
+  color: #555;
+}
+
+.stat-card p {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2563eb;
+}

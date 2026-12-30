@@ -60,4 +60,17 @@ export class Home {
     return this.tasks;
     
   }
+
+  get totalTasks(): number{
+    return this.tasks.length;
+  }
+
+  get completedTasks(): number{
+    return this.tasks.filter(task=>task.completed).length;
+  }
+
+  get pendingTasks(): number{
+    return this.tasks.filter(task=> !task.completed).length;
+  }
+  
 }
