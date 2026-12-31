@@ -1,16 +1,21 @@
 
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService, Task } from '../../services/task';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule],
+  imports: [FormsModule,ReactiveFormsModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
+
+  taskControl =  new FormControl('',[
+    Validators.required,
+    Validators.minLength(3)
+  ])
 
   constructor(
     private taskService: TaskService,
@@ -65,8 +70,15 @@ export class Home {
 
   // Add task
   addTask(): void {
-    this.taskService.addTask(this.taskInput);
-    this.taskInput = '';
+    if(this.taskControl.invalid){
+      this.taskControl.markAsTouched();
+      return;
+    }
+
+    const title = this.taskControl.value ?? '';
+    this.taskService.addTask(title);
+    
+    this.taskControl.reset();
   }
 
   // Start editing

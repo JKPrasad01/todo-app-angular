@@ -41,7 +41,7 @@
 
     <input
       type="text"
-      [(ngModel)]="taskInput"
+      [formControl]="taskControl"
       placeholder="Enter your task..."
     />
 
@@ -51,6 +51,17 @@
 
   </div>
 
+  @if (taskControl.touched && taskControl.hasError('required')) {
+  <p class="error-message">
+    Task name is required.
+  </p>
+}
+
+@if (taskControl.touched && taskControl.hasError('minlength')) {
+  <p class="error-message">
+    Task name must contain at least 3 characters.
+  </p>
+}
   <div class="filter-buttons">
     <button (click)="filter = 'all'">All</button>
     <button (click)="filter = 'active'"> Active</button>
