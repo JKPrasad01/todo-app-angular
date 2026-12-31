@@ -1,5 +1,33 @@
 <div class="details-container">
+
+  @if (task) {
     <h1>Task Details</h1>
 
-    <p>Task ID: {{ taskId }}</p>
+    <div class="detail-item">
+      <strong>Task ID:</strong>
+      <span>{{ task.id }}</span>
+    </div>
+
+    <div class="detail-item">
+      <strong>Task Title:</strong>
+      <span>{{ task.title }}</span>
+    </div>
+
+    <div class="detail-item">
+      <strong>Status:</strong>
+
+      @if (task.completed) {
+        <span class="completed">Completed</span>
+      } @else {
+        <span class="pending">Pending</span>
+      }
+    </div>
+
+  } @else {
+    <h2>Task not found</h2>
+    <p>This task does not exist.</p>
+  }
+
+  <a routerLink="/">Back to Home</a>
+
 </div>
