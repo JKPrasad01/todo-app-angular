@@ -1,10 +1,12 @@
 
 import { Component } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  ValidationErrors,
   Validators
 } from '@angular/forms';
 
@@ -34,7 +36,8 @@ export class Home {
         '',
         [
           Validators.required,
-          Validators.minLength(3)
+          Validators.minLength(3),
+          noWhiteSpaceValidator
         ]
       ],
 
@@ -164,4 +167,17 @@ export class Home {
   viewTask(taskId: number): void {
     this.router.navigate(['/tasks', taskId]);
   }
+}
+
+
+function noWhiteSpaceValidator(
+  control:AbstractControl
+): ValidationErrors | null{
+
+  const value = control.value;
+
+  if(typeof value === 'string' && value.trim().length ===0){
+    return {whitespace:true};
+  }
+  return null;
 }
