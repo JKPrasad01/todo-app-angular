@@ -1,60 +1,75 @@
 
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators
+} from '@angular/forms';
+
 import { TaskService, Task } from '../../services/task';
 import { Router } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
-  imports: [FormsModule,ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home {
 
-  taskControl =  new FormControl('',[
-    Validators.required,
-    Validators.minLength(3)
-  ])
-
-
-  taskForm = new FormGroup({
-    title : new FormControl('',[
-      Validators.required,
-      Validators.minLength(3)
-    ]),
-
-    description : new FormControl(''),
-
-    priority: new FormControl('Medium',Validators.required)
-  });
-
+  taskForm!: FormGroup;
 
   constructor(
     private taskService: TaskService,
-    private router:Router
-  ) {}
+    private router: Router,
+    private fb: FormBuilder
+  ) {
+
+    // Create Reactive Form using FormBuilder
+    this.taskForm = this.fb.group({
+
+      title: [
+        '',
+        [
+          Validators.required,
+          Validators.minLength(3)
+        ]
+      ],
+
+      description: [''],
+
+      priority: [
+        'Medium',
+        Validators.required
+      ]
+
+    });
+  }
 
   searchText: string = '';
-  taskInput: string = '';
+
   filter: string = 'all';
 
   editingTaskId: number | null = null;
+
   editTaskInput: string = '';
 
-  // Get all tasks from TaskService
+  // Get all tasks
   get tasks(): Task[] {
     return this.taskService.getTasks();
   }
 
   // Filter tasks by status and search text
   get filteredTasks(): Task[] {
+
     let result = this.tasks;
 
     if (this.filter === 'active') {
       result = result.filter(task => !task.completed);
-    } else if (this.filter === 'completed') {
+    } 
+    else if (this.filter === 'completed') {
       result = result.filter(task => task.completed);
     }
 
@@ -82,28 +97,28 @@ export class Home {
     return this.tasks.filter(task => !task.completed).length;
   }
 
-  // Add task
+  // Add task using Reactive Form
   addTask(): void {
 
-  if (this.taskForm.invalid) {
-    this.taskForm.markAllAsTouched();
-    return;
+    if (this.taskForm.invalid) {
+      this.taskForm.markAllAsTouched();
+      return;
+    }
+
+    const formData = this.taskForm.getRawValue();
+
+    this.taskService.addTask(
+      formData.title,
+      formData.description,
+      formData.priority
+    );
+
+    this.taskForm.reset({
+      title: '',
+      description: '',
+      priority: 'Medium'
+    });
   }
-
-  const formData = this.taskForm.value;
-
-  this.taskService.addTask(
-    formData.title ?? '',
-  formData.description ?? '',
-  formData.priority ?? 'Medium'
-  );
-
-  this.taskForm.reset({
-    title: '',
-    description: '',
-    priority: 'Medium'
-  });
-}
 
   // Start editing
   startEdit(task: Task): void {
@@ -119,6 +134,7 @@ export class Home {
 
   // Update task
   updateTask(): void {
+
     if (this.editingTaskId === null) return;
 
     this.taskService.updateTask(
@@ -134,17 +150,18 @@ export class Home {
     this.taskService.deleteTask(taskId);
   }
 
-  // Mark task as completed or pending
+  // Toggle task completion
   toggleTask(taskId: number): void {
     this.taskService.toggleTask(taskId);
   }
 
-  // Remove all completed tasks
+  // Clear completed tasks
   clearCompletedTasks(): void {
     this.taskService.clearCompletedTasks();
   }
 
-  viewTask(taskId: number):void{
-    this.router.navigate(['/tasks',taskId]);
+  // Navigate to task details
+  viewTask(taskId: number): void {
+    this.router.navigate(['/tasks', taskId]);
   }
 }
