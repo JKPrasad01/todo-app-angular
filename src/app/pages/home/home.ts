@@ -1,8 +1,9 @@
 
 import { Component } from '@angular/core';
-import { FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService, Task } from '../../services/task';
 import { Router } from '@angular/router';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-home',
@@ -16,6 +17,19 @@ export class Home {
     Validators.required,
     Validators.minLength(3)
   ])
+
+
+  taskForm = new FormGroup({
+    title : new FormControl('',[
+      Validators.required,
+      Validators.minLength(3)
+    ]),
+
+    description : new FormControl(''),
+
+    priority: new FormControl('Medium',Validators.required)
+  });
+
 
   constructor(
     private taskService: TaskService,
@@ -70,16 +84,22 @@ export class Home {
 
   // Add task
   addTask(): void {
-    if(this.taskControl.invalid){
-      this.taskControl.markAsTouched();
-      return;
-    }
 
-    const title = this.taskControl.value ?? '';
-    this.taskService.addTask(title);
-    
-    this.taskControl.reset();
+  if (this.taskForm.invalid) {
+    this.taskForm.markAllAsTouched();
+    return;
   }
+
+  const formData = this.taskForm.value;
+
+  this.taskService.addTask(formData.title ?? '');
+
+  this.taskForm.reset({
+    title: '',
+    description: '',
+    priority: 'Medium'
+  });
+}
 
   // Start editing
   startEdit(task: Task): void {
