@@ -92,7 +92,11 @@ export class Home {
 
   const formData = this.taskForm.value;
 
-  this.taskService.addTask(formData.title ?? '');
+  this.taskService.addTask(
+    formData.title ?? '',
+  formData.description ?? '',
+  formData.priority ?? 'Medium'
+  );
 
   this.taskForm.reset({
     title: '',

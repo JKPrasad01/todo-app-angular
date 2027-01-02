@@ -3,6 +3,8 @@ import { Injectable } from '@angular/core';
 export interface Task {
   id: number;
   title: string;
+  description:string;
+  priority:string;
   completed: boolean;
 }
 
@@ -22,7 +24,11 @@ export class TaskService {
     return this.tasks;
   }
 
-  addTask(title: string): void {
+  addTask(
+    title: string,
+    description: string,
+    priority:string
+  ): void {
 
     
     if (title.trim() === '') return;
@@ -30,6 +36,8 @@ export class TaskService {
     const newTask: Task = {
       id: this.nextTaskId++,
       title: title.trim(),
+      description: description.trim(),
+      priority:priority,
       completed: false
     };
 
@@ -75,11 +83,19 @@ export class TaskService {
     const savedTasks = localStorage.getItem('tasks');
 
     if (savedTasks) {
-      this.tasks = JSON.parse(savedTasks);
+      const loadedTasks:Task[] = JSON.parse(savedTasks);
 
-      this.nextTaskId = this.tasks.length > 0
-        ? Math.max(...this.tasks.map(task => task.id)) + 1
-        : 1;
+      this.tasks = loadedTasks.map(
+        task => ({
+          ...task,
+          description:task.description ?? '',
+          priority:task.priority ?? 'Medium'
+        })
+      );
+
+       this.nextTaskId = this.tasks.length > 0
+      ? Math.max(...this.tasks.map(task => task.id)) + 1
+      : 1;  
     }
   }
 }

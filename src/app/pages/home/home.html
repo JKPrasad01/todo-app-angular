@@ -112,27 +112,40 @@
 
         @else {
 
-          <input 
-        type="checkbox"
-        [checked]="task.completed"
-        (change)="toggleTask(task.id)"
-        />
+  <input
+    type="checkbox"
+    [checked]="task.completed"
+    (change)="toggleTask(task.id)"
+  />
 
-        <span [class.completed]="task.completed">{{ task.title }}</span>
+  <div class="task-content">
 
-        <button (click)="viewTask(task.id)">
-  View Details
-</button>
+    <span [class.completed]="task.completed">
+      {{ task.title }}
+    </span>
 
-        <button (click)="startEdit(task)">Edit</button>
-        <button
-          class="delete-btn"
-          (click)="deleteTask(task.id)">
-          Delete
-        </button>
+    <p class="task-description">
+  {{ task.description }}
+</p>
 
-        }
+    <span
+      class="priority"
+      [class]="task.priority.toLowerCase()"
+    >
+      {{ task.priority }} Priority
+    </span>
 
+  </div>
+
+  <button (click)="viewTask(task.id)">View Details</button>
+  <button (click)="startEdit(task)">Edit</button>
+  <button
+    class="delete-btn"
+    (click)="deleteTask(task.id)"
+  >
+    Delete
+  </button>
+}
       </div>
 
     } @empty {

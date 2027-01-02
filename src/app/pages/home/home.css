@@ -159,3 +159,37 @@ button {
   color: #dc3545;
   font-size: 13px;
 }
+
+.task-content {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.task-description {
+  margin: 5px 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.priority {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.low {
+  background: #d4edda;
+  color: #155724;
+}
+
+.medium {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.high {
+  background: #f8d7da;
+  color: #721c24;
+}
